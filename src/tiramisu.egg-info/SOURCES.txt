@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+src/tiramisu/__init__.py
+src/tiramisu/__main__.py
+src/tiramisu/game.py
+src/tiramisu/main.py
+src/tiramisu/menu.py
+src/tiramisu/settings.py
+src/tiramisu.egg-info/PKG-INFO
+src/tiramisu.egg-info/SOURCES.txt
+src/tiramisu.egg-info/dependency_links.txt
+src/tiramisu.egg-info/entry_points.txt
+src/tiramisu.egg-info/requires.txt
+src/tiramisu.egg-info/top_level.txt

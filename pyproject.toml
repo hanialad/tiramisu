@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiramisu"
+version = "0.1.0"
+description = "A small Python game project built with arcade."
+requires-python = ">=3.11,<3.15"
+authors = [
+    { name = "tiramisu developer" },
+]
+dependencies = [
+    "arcade>=2.7.0"
+]
+
+[project.scripts]
+tiramisu = "tiramisu.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["tiramisu"]

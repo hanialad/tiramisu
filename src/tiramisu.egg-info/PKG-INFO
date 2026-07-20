@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: tiramisu
+Version: 0.1.0
+Summary: A small Python game project built with arcade.
+Author: tiramisu developer
+Requires-Python: <3.15,>=3.11
+Requires-Dist: arcade>=2.7.0
