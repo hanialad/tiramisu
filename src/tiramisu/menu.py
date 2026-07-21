@@ -1,7 +1,7 @@
 import arcade
 
 from .game import GameView
-from .settings import BG_COLOR, BUTTON_COLOR, BUTTON_HOVER_COLOR, TEXT_COLOR, WINDOW_HEIGHT, WINDOW_WIDTH
+from .settings import MENU_BACKGROUND, MENU_STRIPE_COLOR, MENU_STRIPE_ALT_COLOR, MENU_FRAME_COLOR, MENU_BUTTON_COLOR, MENU_BUTTON_HOVER_COLOR, TEXT_COLOR, WINDOW_HEIGHT, WINDOW_WIDTH
 
 
 class Button:
@@ -15,7 +15,7 @@ class Button:
         self.hovered = False
 
     def draw(self):
-        color = BUTTON_HOVER_COLOR if self.hovered else BUTTON_COLOR
+        color = MENU_BUTTON_HOVER_COLOR if self.hovered else MENU_BUTTON_COLOR
         arcade.draw_lrbt_rectangle_filled(
             self.center_x - self.width / 2,
             self.center_x + self.width / 2,
@@ -61,17 +61,52 @@ class MainMenuView(arcade.View):
         )
 
     def on_show(self):
-        arcade.set_background_color(BG_COLOR)
+        arcade.set_background_color(MENU_BACKGROUND)
 
     def on_draw(self):
         self.clear()
+        stripe_width = WINDOW_WIDTH / 20
+        for index in range(20):
+            stripe_color = MENU_STRIPE_COLOR if index % 2 == 0 else MENU_STRIPE_ALT_COLOR
+            arcade.draw_lrbt_rectangle_filled(
+                index * stripe_width,
+                (index + 1) * stripe_width,
+                0,
+                WINDOW_HEIGHT,
+                stripe_color,
+            )
+
+        frame_margin = 30
+        arcade.draw_lrbt_rectangle_outline(
+            frame_margin,
+            WINDOW_WIDTH - frame_margin,
+            frame_margin,
+            WINDOW_HEIGHT - frame_margin,
+            MENU_FRAME_COLOR,
+            10,
+        )
+
+        title_x = WINDOW_WIDTH / 2
+        title_y = WINDOW_HEIGHT * 0.75
         arcade.draw_text(
             "Tiramisu",
-            WINDOW_WIDTH / 2,
-            WINDOW_HEIGHT * 0.75,
-            TEXT_COLOR,
-            font_size=72,
+            title_x + 4,
+            title_y - 4,
+            (0, 0, 0, 90),
+            font_size=82,
+            font_name="Chunky Puffly",
             anchor_x="center",
+            anchor_y="center",
+        )
+        arcade.draw_text(
+            "Tiramisu",
+            title_x,
+            title_y,
+            (255, 255, 255),
+            font_size=82,
+            font_name="Chunky Puffly",
+            anchor_x="center",
+            anchor_y="center",
         )
         self.start_button.draw()
 
